@@ -1,5 +1,7 @@
-"""Show the supplied baseline and the next prompts."""
+"""Show what the package contains and how to run it."""
 print("Computational Economics Lab: environment ready.")
-print("Student starter with the McCall baseline: python -m econlab.run_mccall")
-print("Next: implement prompts/02_representative_agent.md, then 03_aiyagari.md.")
+print("Student starter with reference code for McCall, growth and Aiyagari:")
+print("  python -m econlab.run_mccall")
+print("  python -m econlab.run_growth")
+print("  python -m econlab.run_aiyagari [--config binary|ar1]")
 print("Read README.md for setup, notes and the materials.")

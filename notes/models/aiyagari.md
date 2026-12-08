@@ -95,6 +95,36 @@ for the equilibrium $K$, not a theorem; check it numerically. At every trial $K$
 require $\beta(1+r)<1$; this is a household stationarity restriction, not a proof of
 equilibrium existence or uniqueness.
 
+## AR(1) configuration
+
+The advanced configuration replaces the two-state chain by an AR(1) for log
+productivity,
+
+$$
+\log z'=\rho\log z+\varepsilon',\qquad \varepsilon'\sim N(0,\sigma^2),
+$$
+
+discretized into $J$ states and normalized so that $L=1$; see
+[shock discretization](../algorithms/shock_discretization.md). Other entries keep the
+baseline values.
+
+```python
+rho = 0.9
+sigma = 0.2
+J = 7                       # Rouwenhorst; Tauchen with m = 3 for comparison
+asset_upper = 300.0
+nodes = 600
+capital_bracket = (6.0, 7.0)
+```
+
+The larger $k_{\max}$ is needed because high-productivity households at the top of the
+grid would otherwise want to save beyond it; the ergodic set ends far below
+$k_{\max}$ (see [simulation](../algorithms/simulation.md)).
+
+Each configuration names the method used for the shock process, the function
+approximation and the stationary distribution; the code's configurations are in
+[`configs.py`](../../src/econlab/configs.py). Root-finding is bisection in all of them.
+
 See [time iteration](../algorithms/time_iteration.md) for the household solution and
 [stationary equilibrium](../algorithms/stationary_equilibrium.md) for the distribution
 and market clearing. The numbers are a teaching calibration, not a replication of

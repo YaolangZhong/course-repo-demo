@@ -67,6 +67,9 @@ prices $r(K),w(K)$.
    outer iterations is a failure. A small bracket alone is not enough if the market residual remains large.
 6. Return $K,r,w,\sigma,d$ and all inner and outer diagnostics from the same trial.
 
+The Monte Carlo panel in [simulation](simulation.md) is an alternative route to $K^s$
+that can replace Sections 1–2 inside this loop.
+
 Warm starts are optional once a cold start works: check their feasibility at the new
 prices and confirm the result matches a cold start. The numerical supply map need not
 be monotone; always check actual bracket signs.
