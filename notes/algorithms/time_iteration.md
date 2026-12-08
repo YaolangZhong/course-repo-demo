@@ -10,9 +10,10 @@ conditions.
 
 Store representative-agent saving as an array of shape `(N,)` and Aiyagari saving as
 `(N, J)`: $N$ grid nodes for $k$ on the first axis, $J$ current productivity states on
-the second. Between nodes, interpolate saving piecewise linearly in $k$, separately for
-each productivity, and compute consumption from the budget **after** interpolating
-saving. Never mix current and next productivity indices.
+the second. Between nodes, approximate saving in $k$, separately for each productivity,
+with the configured [function approximation](function_approximation.md) (piecewise
+linear in the baseline), and compute consumption from the budget **after**
+approximating saving. Never mix current and next productivity indices.
 
 Use one old policy array for the entire update, writing results into a new array.
 Initialize representative-agent saving with $\sigma^{(0)}(k)=k$ and Aiyagari saving
@@ -99,7 +100,9 @@ borrowing limit binds. The limit binds at an evaluated state, node or midpoint, 
 the interpolated policy satisfies $\sigma(k,z)\leq$ `root_tol`. Report saving
 feasibility separately.
 
-Evaluate these errors on grid nodes **and interval midpoints**. Report maxima, minimum
+Evaluate these errors on grid nodes **and interval midpoints**, and for Aiyagari also
+over the ergodic set (states with positive stationary mass), where households actually
+are. Report maxima, minimum
 consumption, boundary hits, policy change, runtime, root iterations and policy
 iterations. An initial teaching target is a maximum Euler error below $10^{-2}$ off
 grid; report the measured value rather than rounding it to zero. This target is an
@@ -122,7 +125,8 @@ as a coding error.
 ## Implementation contract
 
 Keep economic primitives in model classes and numerical updates in a separate
-`time_iteration.py`. Vectorize each update across all grid states with NumPy arrays
+[`time_iteration.py`](../../src/econlab/time_iteration.py), whose core receives the
+Euler gap and bounds from the model. Vectorize each update across all grid states with NumPy arrays
 (bisect every state at once); a Python loop over states makes the equilibrium runs
 impractically slow. Both solvers return the grid, saving, implied consumption,
 convergence status, iterations, runtime and diagnostics. Invalid probabilities,
