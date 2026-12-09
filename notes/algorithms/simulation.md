@@ -1,7 +1,6 @@
 # Simulation and the stationary distribution
 
-Implemented as the `panel` method in
-[`distribution.py`](../../src/econlab/distribution.py); the deterministic alternative is
+A Monte Carlo alternative to
 distribution iteration in [stationary equilibrium](stationary_equilibrium.md).
 
 ## 1. The state process

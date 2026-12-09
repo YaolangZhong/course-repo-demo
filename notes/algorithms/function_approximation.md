@@ -1,6 +1,6 @@
 # Function approximation
 
-Implemented in [`approximation.py`](../../src/econlab/approximation.py) and used by
+Used by
 [time iteration](time_iteration.md) for the old policy and by the
 [simulation](simulation.md) for policy paths.
 

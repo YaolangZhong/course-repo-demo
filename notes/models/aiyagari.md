@@ -121,9 +121,9 @@ The larger $k_{\max}$ is needed because high-productivity households at the top 
 grid would otherwise want to save beyond it; the ergodic set ends far below
 $k_{\max}$ (see [simulation](../algorithms/simulation.md)).
 
-Each configuration names the method used for the shock process, the function
-approximation and the stationary distribution; the code's configurations are in
-[`configs.py`](../../src/econlab/configs.py). Root-finding is bisection in all of them.
+The reference solution in [`src/econlab/reference/`](../../src/econlab/reference/) solves
+both configurations with time iteration and linear interpolation, distribution iteration
+and bisection on $K$.
 
 See [time iteration](../algorithms/time_iteration.md) for the household solution and
 [stationary equilibrium](../algorithms/stationary_equilibrium.md) for the distribution

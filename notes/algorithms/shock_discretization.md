@@ -1,6 +1,6 @@
 # Expectations over shocks and Markov-chain discretization
 
-Implemented in [`shocks.py`](../../src/econlab/shocks.py). The household solver only
+The household solver only
 uses the resulting chain $(z_j,P_z)$; see the [Aiyagari model](../models/aiyagari.md).
 
 ## 1. Expectations are weighted sums over shock realizations

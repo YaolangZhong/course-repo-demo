@@ -125,7 +125,7 @@ as a coding error.
 ## Implementation contract
 
 Keep economic primitives in model classes and numerical updates in a separate
-[`time_iteration.py`](../../src/econlab/time_iteration.py), whose core receives the
+`time_iteration.py`, whose core receives the
 Euler gap and bounds from the model. Vectorize each update across all grid states with NumPy arrays
 (bisect every state at once); a Python loop over states makes the equilibrium runs
 impractically slow. Both solvers return the grid, saving, implied consumption,
