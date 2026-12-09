@@ -4,9 +4,10 @@ See notes/algorithms/stationary_equilibrium.md, Section 3.
 """
 import numpy as np
 
-from .aiyagari import cash_on_hand, prices, solve_household
+from .aiyagari import cash_on_hand, prices
 from .configs import A, ALPHA, DELTA
 from .distribution import stationary_distribution
+from .time_iteration import solve_household
 
 
 def capital_market(model, K, initial=None):

@@ -1,4 +1,4 @@
-"""Aiyagari model: grid, firm prices, the household's Euler gap and its solution.
+"""Aiyagari model setup: grid, shocks, firm prices and the household's Euler gap.
 
 See notes/models/aiyagari.md.
 """
@@ -6,7 +6,6 @@ import numpy as np
 
 from .configs import A, ALPHA, BETA, CONFIGS, DELTA
 from .shocks import binary_chain, rouwenhorst, stationary_shares
-from .time_iteration import iterate
 
 
 def build_model(name):
@@ -37,7 +36,7 @@ def cash_on_hand(model, r, w):
 def euler_gap(x, policy, model, r, w):
     """Euler gap D at every state (k_i, z_j) when the household saves x[i, j].
 
-    Tomorrow the household follows the old policy, evaluated at its new assets x by
+    Tomorrow the household follows `policy`, evaluated at its new assets x by
     linear interpolation. The gap is increasing in x.
     """
     grid, z, P = model['grid'], model['z'], model['P']
@@ -53,19 +52,3 @@ def euler_gap(x, policy, model, r, w):
     # Expectation over z_j': row j of P weights next period's productivity
     expected = np.sum(P[None, :, :] / c_next, axis=2)    # (N, J)
     return 1 / c - BETA * (1 + r) * expected
-
-
-def solve_household(model, r, w, initial=None):
-    """Saving policy sigma(k_i, z_j), shape (N, J), at fixed prices (r, w)."""
-    cash = cash_on_hand(model, r, w)
-    lower = np.zeros_like(cash)                          # borrowing limit k' >= 0
-    upper = np.minimum(model['grid'][-1], cash - 1e-10)  # keep c > 0 and k' on the grid
-
-    # Start from zero saving, or from a previous policy if it is feasible at these prices.
-    if initial is None or np.any(cash - initial <= 0):
-        initial = np.zeros_like(cash)
-
-    def gap(x, policy):
-        return euler_gap(x, policy, model, r, w)
-
-    return iterate(gap, lower, upper, initial)

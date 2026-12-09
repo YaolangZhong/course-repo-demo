@@ -27,8 +27,9 @@ Rouwenhorst with seven states), is in [`src/econlab/reference/`](src/econlab/ref
 | --- | --- |
 | `configs.py` | Parameters and the two configurations |
 | `shocks.py` | Productivity chains: binary and Rouwenhorst |
-| `aiyagari.py` | Model: grid, firm prices, Euler gap, household solution |
-| `time_iteration.py` | Algorithm: vectorized bisection and time iteration |
+| `aiyagari.py` | Model setup: grid, firm prices, Euler gap |
+| `bisection.py` | Root finding by bisection, for many equations at once |
+| `time_iteration.py` | Household solution at fixed prices by time iteration |
 | `distribution.py` | Stationary distribution by distribution iteration |
 | `equilibrium.py` | Aggregate solver: bisection on $K$ for market clearing |
 | `run_aiyagari.py` | Entry point |
