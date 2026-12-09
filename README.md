@@ -34,6 +34,20 @@ Rouwenhorst with seven states), is in [`src/econlab/reference/`](src/econlab/ref
 | `equilibrium.py` | Aggregate solver: bisection on $K$ for market clearing |
 | `run_aiyagari.py` | Entry point |
 
+The call chain, from the entry point down:
+
+```text
+run_aiyagari.main(name)
+├─ aiyagari.build_model(name)                  configs + shocks -> grid, z, P_z, L
+└─ equilibrium.solve_equilibrium(model)        bisection on K until |G(K)| < tol
+   └─ equilibrium.capital_market(model, K)     G(K) = K^s(K) - K at one trial K
+      ├─ aiyagari.prices(K, L)                 firms: r(K), w(K)
+      ├─ time_iteration.solve_household(...)   saving policy sigma at (r, w)
+      │  ├─ aiyagari.euler_gap(x, sigma_old)   Euler gap D at saving x
+      │  └─ bisection.bisect(gap, lo, hi)      D = 0 at every state at once
+      └─ distribution.stationary_distribution  d = d P^sigma  ->  K^s = sum k d
+```
+
 ## Setup
 
 Python 3.9–3.12:
