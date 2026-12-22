@@ -12,7 +12,8 @@ Standing rules for every task. Task-specific deliverables are in `prompts/`.
 - `src/econlab/reference/` is an independent reference solution: do not import from it
   or edit it; compare results against it only when a task asks.
 - Keep model primitives separate from algorithms, and reuse existing code before
-  writing new code. NumPy and the standard library only.
+  writing new code. NumPy and the standard library only, except in `ml/`, whose notebooks
+  use PyTorch, torchvision and Matplotlib and never import from `src/`.
 - Notation follows the notes: full McCall states `(U,w)`, `(E,w)`; `sigma` policy;
   `k` individual and `K` aggregate capital; `r` net interest; `R` reward; `D` Euler gap.
 - Update policies simultaneously: compute every new entry from the old array.
