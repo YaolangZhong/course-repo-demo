@@ -51,13 +51,13 @@ run_aiyagari.main(name)
 ## Machine learning notebooks
 
 `ml/` holds twelve short PyTorch notebooks. They follow one recipe: choose the data, the model, the loss
-and the training method. Work through them in order. Each one runs on its own, ends with two exercises
-with folded answers, and keeps its plotting functions in separate cells that can stay folded.
+and the training method. Work through them in order. Each one runs on its own and keeps its plotting
+functions in separate cells that can stay folded.
 
 | Notebook | Topics | Open |
 | --- | --- | --- |
 | **1. Supervised learning** | | |
-| [1.1 Linear Regression](ml/1_supervised/1.1_linear_regression.ipynb) | Training loop, gradient descent, learning rate | [Colab](https://colab.research.google.com/github/YaolangZhong/course-repo-demo/blob/main/ml/1_supervised/1.1_linear_regression.ipynb) |
+| [1.1 Linear Regression](ml/1_supervised/1.1_linear_regression.ipynb) | Training loop, gradient descent, learning rate, closed-form check | [Colab](https://colab.research.google.com/github/YaolangZhong/course-repo-demo/blob/main/ml/1_supervised/1.1_linear_regression.ipynb) |
 | [1.2 Logistic Regression](ml/1_supervised/1.2_logistic_regression.ipynb) | Log loss, decision threshold, confusion matrix | [Colab](https://colab.research.google.com/github/YaolangZhong/course-repo-demo/blob/main/ml/1_supervised/1.2_logistic_regression.ipynb) |
 | [1.3 Hinge Features and Overfitting](ml/1_supervised/1.3_hinge_features.ipynb) | Overfitting, bias and variance, four-fold cross-validation | [Colab](https://colab.research.google.com/github/YaolangZhong/course-repo-demo/blob/main/ml/1_supervised/1.3_hinge_features.ipynb) |
 | [1.4 Ridge and Lasso](ml/1_supervised/1.4_ridge_lasso.ipynb) | Penalties, choice of the penalty, coefficient paths | [Colab](https://colab.research.google.com/github/YaolangZhong/course-repo-demo/blob/main/ml/1_supervised/1.4_ridge_lasso.ipynb) |
